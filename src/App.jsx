@@ -44,7 +44,6 @@ const App = () => {
     else {
       alert("Deletion cancelled.")
     }
-    
   }
 
   return (
