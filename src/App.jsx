@@ -8,18 +8,21 @@ const App = () => {
   const [role, setRole] = useState('')
   const [desc, setDesc] = useState('')
 
-  const [allUser, setAllUser] = useState([])
+
+  const localData = JSON.parse(localStorage.getItem("all-user")) || []
+
+  const [allUser, setAllUser] = useState(localData)
 
   const submitHandler = (e) => {
     e.preventDefault()
 
-    // const oldUsers= [...allUser]
-    // oldUsers.push({name,imageURL,role,desc})
-    // console.log(oldUsers);
-    
-    // setAllUser(oldUsers)
+    const oldUser = [...allUser]
+    oldUser.push({name,imageURL,role,desc})
+    setAllUser(oldUser)
 
-    setAllUser([...allUser, {name,imageURL,role,desc}])
+    // setAllUser([...allUser, {name,imageURL,role,desc}])
+
+    localStorage.setItem("all-user", JSON.stringify(oldUser))
     
     setName('')
     setImageURL('')
@@ -30,8 +33,18 @@ const App = () => {
   const removeHandler = (idx) => {
 
     const copyUser = [...allUser]
-    copyUser.splice(idx,1)
-    setAllUser(copyUser)
+    
+    const conf = confirm("Do you really want to delete?")
+
+    if(conf) {
+      copyUser.splice(idx,1)
+      setAllUser(copyUser)
+      localStorage.setItem("all-user", JSON.stringify(copyUser))
+    }
+    else {
+      alert("Deletion cancelled.")
+    }
+    
   }
 
   return (
